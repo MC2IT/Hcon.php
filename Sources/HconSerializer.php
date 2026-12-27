@@ -35,7 +35,7 @@ class HconSerializer {
 			$bareValue = self::getMatchGroup($match, 7); // value
 
 			$key = $doubleQuotedKey ?? $singleQuotedKey ?? $bareKey;
-			$value = $doubleQuotedValue ?? $singleQuotedValue ?? $hyperscriptValue ?? $bareValue ?? "true" |> mb_trim(...);
+			$value = ($doubleQuotedValue ?? $singleQuotedValue ?? $hyperscriptValue ?? $bareValue ?? "true") |> mb_trim(...);
 			try { $value = json_decode($value, associative: true, depth: $depth, flags: JSON_THROW_ON_ERROR); } catch (\JsonException) {}
 
 			if (!str_contains($bareKey, ".")) self::mergeArrays([$key => $value], $target);
